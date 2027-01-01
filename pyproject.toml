@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-table-extractor"
+version = "1.0.0"
+description = "Extract line items from digital and scanned supplier invoice PDFs into validated spreadsheets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Hayden Smith" }]
+keywords = ["pdf", "invoice", "ocr", "spreadsheet", "operations"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "pdfplumber>=0.11",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "pytesseract>=0.3.10",
+    "pdf2image>=1.17",
+    "Pillow>=10.0",
+]
+dev = [
+    "pytest>=8.0",
+    "reportlab>=4.0",
+    "pytesseract>=0.3.10",
+    "pdf2image>=1.17",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+pdf-table-extractor = "pdf_table_extractor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/HaydenKSmith/pdf-table-extractor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+addopts = "-q"
+markers = [
+    "ocr: tests that need Tesseract OCR and Poppler",
+]
