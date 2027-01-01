@@ -2,6 +2,18 @@
 
 Turn supplier invoice PDFs into a clean spreadsheet of line items, with checks that catch totals that do not add up.
 
+![Before and after: digital and scanned invoice PDFs, and the extracted line items, exceptions and summary](docs/images/before-after.png)
+
+## Quick start on Windows
+
+Python 3.10 or later is required ([python.org](https://www.python.org/downloads/)).
+
+Double-click `run.bat` in the repository folder. It creates a virtual environment in `.venv`, installs the package, and extracts the sample invoices. The scanned invoice needs Tesseract and Poppler; without them it is listed on the Exceptions sheet and the digital invoices are still extracted.
+
+When it finishes, open `output\invoices.xlsx`.
+
+The rest of this README describes the project in detail, including manual setup for Windows, Linux and macOS.
+
 Operations and purchasing teams often receive invoices as PDFs. Some files are digital (the text can be selected). Others are scans or photos saved as PDF. Staff retype the supplier, invoice number, date, and every line (item, description, quantity, unit, unit price, line total) into Excel. That work is slow, and a mistyped quantity or price can sit unnoticed until goods receipt or payment.
 
 This project reads a folder of those PDFs, extracts the header fields and line-item table, writes one workbook (or CSV) for the batch, and lists problems on an **Exceptions** sheet.
@@ -209,6 +221,12 @@ Tests cover classification, header and table parsing, digital extraction, valida
 - **Pages.** Multi-page tables are read page by page. A table that continues without repeating the heading row on the next page may drop those continuation rows on the OCR path.
 - **Protected files.** Password-protected PDFs are not supported.
 - **Not a posting system.** The tool does not connect to accounting software. It produces a spreadsheet for a person to review, especially the Exceptions sheet.
+
+## Related projects
+
+- [excel-to-sql-pipeline](https://github.com/HaydenKSmith/excel-to-sql-pipeline): Load messy Excel workbooks into a validated SQLite or PostgreSQL database.
+- [excel-report-automation](https://github.com/HaydenKSmith/excel-report-automation): Consolidate weekly site timesheets from several Excel workbooks into one validated master workbook.
+- [outlook-calendar-to-excel](https://github.com/HaydenKSmith/outlook-calendar-to-excel): Refresh an Excel planning workbook from a shared Outlook calendar.
 
 ## License
 
